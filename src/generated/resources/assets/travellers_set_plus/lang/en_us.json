@@ -1,0 +1,17 @@
+{
+  "curios.identifier.feet": "Feet",
+  "curios.modifiers.feet": "When on Feet:",
+  "travellers_set_plus.configuration.bootsModifierSlots": "Travellers Boots Modifier Slots",
+  "travellers_set_plus.configuration.bootsModifierSlots.tooltip": "Modifier slots it can hold, -1 means unlimited, Twilight Forest allows 3 by default",
+  "travellers_set_plus.configuration.enableCuriosIntegration": "Enable Curios Compatibility",
+  "travellers_set_plus.configuration.enableCuriosIntegration.tooltip": "Whether to enable Curios trinket system compatibility, travellers gear can then be placed in the matching Curios slots, requires Curios to be installed and takes effect after a restart, default on",
+  "travellers_set_plus.configuration.gogglesModifierSlots": "Travellers Goggles Modifier Slots",
+  "travellers_set_plus.configuration.gogglesModifierSlots.tooltip": "Modifier slots it can hold, -1 means unlimited, Twilight Forest allows 3 by default",
+  "travellers_set_plus.configuration.section.travellers.set.plus.common.toml": "Common Settings",
+  "travellers_set_plus.configuration.section.travellers.set.plus.common.toml.title": "Traveller's Set Plus Common Configuration",
+  "travellers_set_plus.configuration.title": "Traveller's Set Plus Configuration",
+  "travellers_set_plus.configuration.vestModifierSlots": "Travellers Vest Modifier Slots",
+  "travellers_set_plus.configuration.vestModifierSlots.tooltip": "Modifier slots it can hold, -1 means unlimited, Twilight Forest allows 3 by default",
+  "travellers_set_plus.configuration.wingsModifierSlots": "Travellers Wings Modifier Slots",
+  "travellers_set_plus.configuration.wingsModifierSlots.tooltip": "Modifier slots it can hold, -1 means unlimited, Twilight Forest allows 3 by default"
+}

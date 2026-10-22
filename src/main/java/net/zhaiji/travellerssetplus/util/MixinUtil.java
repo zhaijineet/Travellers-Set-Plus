@@ -13,7 +13,13 @@ import twilightforest.item.travellers_gear.modifiers.TravellersModifier;
 public class MixinUtil {
     public static int getConfiguredModifierSlots(int originalSlots, EquipmentSlot equipmentSlot) {
         if (originalSlots <= 0) return originalSlots;
-        int configured = TravellersSetPlusConfig.getModifierSlotsLimit(equipmentSlot);
+        int configured = switch (equipmentSlot) {
+            case HEAD -> TravellersSetPlusConfig.GOGGLES_MODIFIER_SLOTS.get();
+            case CHEST -> TravellersSetPlusConfig.VEST_MODIFIER_SLOTS.get();
+            case LEGS -> TravellersSetPlusConfig.WINGS_MODIFIER_SLOTS.get();
+            case FEET -> TravellersSetPlusConfig.BOOTS_MODIFIER_SLOTS.get();
+            default -> 0;
+        };
         return configured < 0 ? Integer.MAX_VALUE : configured;
     }
 

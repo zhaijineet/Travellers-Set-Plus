@@ -1,0 +1,17 @@
+{
+  "curios.identifier.feet": "脚饰",
+  "curios.modifiers.feet": "佩戴脚饰时：",
+  "travellers_set_plus.configuration.bootsModifierSlots": "旅行者靴子修饰符槽位",
+  "travellers_set_plus.configuration.bootsModifierSlots.tooltip": "可添加的修饰符数量上限，-1表示无限制，暮色森林默认为3",
+  "travellers_set_plus.configuration.enableCuriosIntegration": "启用Curios兼容",
+  "travellers_set_plus.configuration.enableCuriosIntegration.tooltip": "是否启用Curios饰品系统兼容，开启后旅行者套装可以放入Curios饰品栏对应槽位，需要安装Curios，修改后需重启生效，默认启用",
+  "travellers_set_plus.configuration.gogglesModifierSlots": "旅行者护目镜修饰符槽位",
+  "travellers_set_plus.configuration.gogglesModifierSlots.tooltip": "可添加的修饰符数量上限，-1表示无限制，暮色森林默认为3",
+  "travellers_set_plus.configuration.section.travellers.set.plus.common.toml": "通用设置",
+  "travellers_set_plus.configuration.section.travellers.set.plus.common.toml.title": "旅行者套装增强通用配置",
+  "travellers_set_plus.configuration.title": "旅行者套装增强配置",
+  "travellers_set_plus.configuration.vestModifierSlots": "旅行者马甲修饰符槽位",
+  "travellers_set_plus.configuration.vestModifierSlots.tooltip": "可添加的修饰符数量上限，-1表示无限制，暮色森林默认为3",
+  "travellers_set_plus.configuration.wingsModifierSlots": "旅行者之翼修饰符槽位",
+  "travellers_set_plus.configuration.wingsModifierSlots.tooltip": "可添加的修饰符数量上限，-1表示无限制，暮色森林默认为3"
+}

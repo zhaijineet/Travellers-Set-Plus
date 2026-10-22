@@ -23,7 +23,7 @@ public class CuriosMixinUtil {
      * 包装 getItemBySlot：Curios 集成启用时优先从饰品栏查找旅行者套装，未命中则回退到原方法。
      */
     public static ItemStack wrapGetItemBySlot(LivingEntity entity, EquipmentSlot slot, Operation<ItemStack> original) {
-        if (CompatManager.CURIOS_LOADED && TravellersSetPlusConfig.enableCuriosIntegration) {
+        if (CompatManager.CURIOS_LOADED && TravellersSetPlusConfig.ENABLE_CURIOS_INTEGRATION.get()) {
             ItemStack curiosStack = CuriosCompat.getTravellersGearFromCurios(entity, slot).orElse(ItemStack.EMPTY);
             if (!curiosStack.isEmpty()) return curiosStack;
         }
@@ -35,7 +35,7 @@ public class CuriosMixinUtil {
      * 尊重玩家在 Curios GUI 中对每个槽位的渲染状态设置。
      */
     public static ItemStack wrapRenderableGetItemBySlot(LivingEntity entity, EquipmentSlot slot, Operation<ItemStack> original) {
-        if (CompatManager.CURIOS_LOADED && TravellersSetPlusConfig.enableCuriosIntegration) {
+        if (CompatManager.CURIOS_LOADED && TravellersSetPlusConfig.ENABLE_CURIOS_INTEGRATION.get()) {
             ItemStack curiosStack = CuriosCompat.getRenderableTravellersGearFromCurios(entity, slot).orElse(ItemStack.EMPTY);
             if (!curiosStack.isEmpty()) return curiosStack;
         }
@@ -49,7 +49,7 @@ public class CuriosMixinUtil {
      * 翅膀优先于腰带，因为腰带可以在合成中并入翅膀，使翅膀同时拥有快捷栏存储能力。
      */
     public static ItemStack wrapGetArmor(Inventory inventory, int slotIndex, Operation<ItemStack> original) {
-        if (CompatManager.CURIOS_LOADED && TravellersSetPlusConfig.enableCuriosIntegration && slotIndex == EquipmentSlot.LEGS.getIndex()) {
+        if (CompatManager.CURIOS_LOADED && TravellersSetPlusConfig.ENABLE_CURIOS_INTEGRATION.get() && slotIndex == EquipmentSlot.LEGS.getIndex()) {
             Optional<ItemStack> curiosStack = CuriosCompat.findFromSlot(inventory.player, CuriosCompat.SLOT_BACK)
                 .or(() -> CuriosCompat.findFromSlot(inventory.player, CuriosCompat.SLOT_BELT));
             if (curiosStack.isPresent()) return curiosStack.get();
@@ -63,7 +63,7 @@ public class CuriosMixinUtil {
      * @param autoRepairChanceFunction 自动修复概率计算回调，由 mixin 通过 @Shadow 委托给原版 private static 方法
      */
     public static void autoRepairCurios(LivingEntity livingEntity, AutoRepairChanceFunction autoRepairChanceFunction) {
-        if (!CompatManager.CURIOS_LOADED || !TravellersSetPlusConfig.enableCuriosIntegration) return;
+        if (!CompatManager.CURIOS_LOADED || !TravellersSetPlusConfig.ENABLE_CURIOS_INTEGRATION.get()) return;
         if (livingEntity.level().isClientSide()) return;
 
         long lastHitTime = livingEntity.getData(TFDataAttachments.LAST_DAMAGE_ARMOR_TIME);
@@ -86,7 +86,7 @@ public class CuriosMixinUtil {
      * 在 slotId=-1 且 Curios 集成启用时将其替换为标准头部槽位值。
      */
     public static int fixGogglesSlotId(int slotId) {
-        if (slotId == -1 && CompatManager.CURIOS_LOADED && TravellersSetPlusConfig.enableCuriosIntegration) {
+        if (slotId == -1 && CompatManager.CURIOS_LOADED && TravellersSetPlusConfig.ENABLE_CURIOS_INTEGRATION.get()) {
             return Inventory.INVENTORY_SIZE + EquipmentSlot.HEAD.getIndex();
         }
         return slotId;
@@ -96,7 +96,7 @@ public class CuriosMixinUtil {
      * 从 Curios 饰品栏查找对应装备槽位组的旅行者套装，未启用集成时返回 empty。
      */
     public static Optional<ItemStack> getStackForGroup(LivingEntity livingEntity, EquipmentSlotGroup group) {
-        if (!CompatManager.CURIOS_LOADED || !TravellersSetPlusConfig.enableCuriosIntegration) return Optional.empty();
+        if (!CompatManager.CURIOS_LOADED || !TravellersSetPlusConfig.ENABLE_CURIOS_INTEGRATION.get()) return Optional.empty();
         return CuriosCompat.getTravellersGearFromCurios(livingEntity, group);
     }
 }

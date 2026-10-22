@@ -1,9 +1,9 @@
 package net.zhaiji.travellerssetplus.event;
 
 import net.neoforged.bus.api.IEventBus;
-import net.zhaiji.travellerssetplus.TravellersSetPlusConfig;
 import net.zhaiji.travellerssetplus.compat.CompatManager;
 import net.zhaiji.travellerssetplus.compat.curios.CuriosCompat;
+import net.zhaiji.travellerssetplus.datagen.DataGenHandler;
 
 public class CommonEventManager {
     public static void init(IEventBus modBus, IEventBus gameBus) {
@@ -12,8 +12,8 @@ public class CommonEventManager {
     }
 
     private static void modBusListener(IEventBus modBus) {
-        modBus.addListener(TravellersSetPlusConfig::handlerModConfigEvent);
-        modBus.addListener(CommonEventHandler::handleAddPackFindersEvent);
+        modBus.addListener(DataGenHandler::handlerGatherDataEvent);
+        modBus.addListener(CommonEventHandler::handlerAddPackFindersEvent);
 
         if (CompatManager.CURIOS_LOADED) {
             modBus.addListener(CuriosCompat::registerCapabilities);
