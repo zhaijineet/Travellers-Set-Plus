@@ -102,6 +102,8 @@ neoForge {
 
         // applies to all the run configs above
         configureEach {
+            gameDirectory = file("run-1.21.1/${name}")
+
             // Recommended logging data for a userdev environment
             // The markers can be added/remove as needed separated by commas.
             // "SCAN": For mods scan.
