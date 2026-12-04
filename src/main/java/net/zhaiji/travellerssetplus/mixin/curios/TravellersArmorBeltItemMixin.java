@@ -10,8 +10,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import twilightforest.item.travellers_gear.TravellersArmorBeltItem;
 
 /**
- * 在 TravellersArmorBeltItem.travellersTrySwapHotbar 中包装 getArmor 调用，
- * 由于原方法直接使用 getInventory().getArmor(LEGS) 而非 getItemBySlot，不会被 getItemBySlot 的 WrapOperation 覆盖。
+ * 在 TravellersArmorBeltItem.travellersTrySwapHotbar 中包装护腿槽的物品读取，
+ * 由于原方法直接按护腿槽索引读背包而非通过 getItemBySlot，不会被 getItemBySlot 的 WrapOperation 覆盖。
+ * <p>
+ * 26.1.2 起该处改调 Inventory.getItem(EquipmentSlot.LEGS.getIndex(Inventory.INVENTORY_SIZE))，
+ * 方法内还有一处循环内的 getItem，故用 ordinal 锁定第一处。
  */
 @Mixin(TravellersArmorBeltItem.class)
 public abstract class TravellersArmorBeltItemMixin {
@@ -19,12 +22,13 @@ public abstract class TravellersArmorBeltItemMixin {
         method = "travellersTrySwapHotbar",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/world/entity/player/Inventory;getArmor(I)Lnet/minecraft/world/item/ItemStack;"
+            target = "Lnet/minecraft/world/entity/player/Inventory;getItem(I)Lnet/minecraft/world/item/ItemStack;",
+            ordinal = 0
         )
     )
     private static ItemStack travellerssetplus$travellersTrySwapHotbar(
-        Inventory inventory, int slotIndex, Operation<ItemStack> original
+        Inventory inventory, int slot, Operation<ItemStack> original
     ) {
-        return CuriosMixinUtil.wrapGetArmor(inventory, slotIndex, original);
+        return CuriosMixinUtil.wrapGetArmor(inventory, slot, original);
     }
 }

@@ -43,18 +43,19 @@ public class CuriosMixinUtil {
     }
 
     /**
-     * 包装 Inventory.getArmor：Curios 集成启用且查询的是 LEGS 槽位时，
+     * 包装护腿槽的物品读取：Curios 集成启用且查询的是护腿槽索引时，
      * 优先从 Curios 翅膀槽位返回旅行者翅膀，其次查找腰带槽位，未命中则回退到原方法。
      * <p>
      * 翅膀优先于腰带，因为腰带可以在合成中并入翅膀，使翅膀同时拥有快捷栏存储能力。
      */
-    public static ItemStack wrapGetArmor(Inventory inventory, int slotIndex, Operation<ItemStack> original) {
-        if (CompatManager.CURIOS_LOADED && TravellersSetPlusConfig.ENABLE_CURIOS_INTEGRATION.get() && slotIndex == EquipmentSlot.LEGS.getIndex()) {
+    public static ItemStack wrapGetArmor(Inventory inventory, int slot, Operation<ItemStack> original) {
+        if (CompatManager.CURIOS_LOADED && TravellersSetPlusConfig.ENABLE_CURIOS_INTEGRATION.get()
+            && slot == EquipmentSlot.LEGS.getIndex(Inventory.INVENTORY_SIZE)) {
             Optional<ItemStack> curiosStack = CuriosCompat.findFromSlot(inventory.player, CuriosCompat.SLOT_BACK)
                 .or(() -> CuriosCompat.findFromSlot(inventory.player, CuriosCompat.SLOT_BELT));
             if (curiosStack.isPresent()) return curiosStack.get();
         }
-        return original.call(inventory, slotIndex);
+        return original.call(inventory, slot);
     }
 
     /**
@@ -75,21 +76,21 @@ public class CuriosMixinUtil {
             if (probability == null) continue;
             if (!TravellersModifiersManager.isModifierActive(livingEntity, stack, TravellersModifiersManager.AUTO_REPAIR_MODIFIER)) continue;
             double boostedProbability = autoRepairChanceFunction.apply(probability, level, livingEntity.blockPosition());
-            if (boostedProbability > level.random.nextFloat()) {
+            if (boostedProbability > level.getRandom().nextFloat()) {
                 stack.setDamageValue(Math.max(stack.getDamageValue() - 1, 0));
             }
         }
     }
 
     /**
-     * 修复 Curios 调用 inventoryTick 时传入 slotId=-1 导致护目镜地图自动更新逻辑被跳过的问题。
-     * 在 slotId=-1 且 Curios 集成启用时将其替换为标准头部槽位值。
+     * 修复 Curios 调用 inventoryTick 时传入空槽位导致护目镜地图自动更新逻辑被跳过的问题。
+     * 在槽位为 null 且 Curios 集成启用时将其替换为头部槽位。
      */
-    public static int fixGogglesSlotId(int slotId) {
-        if (slotId == -1 && CompatManager.CURIOS_LOADED && TravellersSetPlusConfig.ENABLE_CURIOS_INTEGRATION.get()) {
-            return Inventory.INVENTORY_SIZE + EquipmentSlot.HEAD.getIndex();
+    public static EquipmentSlot fixGogglesSlot(EquipmentSlot slot) {
+        if (slot == null && CompatManager.CURIOS_LOADED && TravellersSetPlusConfig.ENABLE_CURIOS_INTEGRATION.get()) {
+            return EquipmentSlot.HEAD;
         }
-        return slotId;
+        return slot;
     }
 
     /**

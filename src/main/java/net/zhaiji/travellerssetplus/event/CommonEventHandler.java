@@ -1,7 +1,7 @@
 package net.zhaiji.travellerssetplus.event;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
@@ -20,7 +20,7 @@ public class CommonEventHandler {
         if (!TravellersSetPlusConfig.ENABLE_CURIOS_INTEGRATION.get()) return;
 
         event.addPackFinders(
-            ResourceLocation.fromNamespaceAndPath(TravellersSetPlus.MOD_ID, "travellers_set_plus_pack/curios_tags"),
+            Identifier.fromNamespaceAndPath(TravellersSetPlus.MOD_ID, "travellers_set_plus_pack/curios_tags"),
             PackType.SERVER_DATA,
             Component.literal("Travellers Set Plus: Curios Data"),
             PackSource.BUILT_IN,

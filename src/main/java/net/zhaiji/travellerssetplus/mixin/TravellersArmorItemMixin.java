@@ -25,9 +25,9 @@ public abstract class TravellersArmorItemMixin {
         at = @At("RETURN"),
         cancellable = true
     )
-    public void travellerssetplus$getModifierSlots(CallbackInfoReturnable<Integer> callbackInfo) {
+    private void travellerssetplus$getModifierSlots(CallbackInfoReturnable<Integer> callbackInfo) {
         int originalSlots = callbackInfo.getReturnValue();
-        EquipmentSlot equipmentSlot = travellerssetplus$self().getEquipmentSlot();
+        EquipmentSlot equipmentSlot = MixinUtil.equipmentSlotOf(travellerssetplus$self());
         int configuredSlots = MixinUtil.getConfiguredModifierSlots(originalSlots, equipmentSlot);
         if (configuredSlots != originalSlots) {
             callbackInfo.setReturnValue(configuredSlots);
@@ -41,11 +41,11 @@ public abstract class TravellersArmorItemMixin {
             target = "Ltwilightforest/item/travellers_gear/TravellersArmorItem;getModifierSlots()I"
         )
     )
-    public int travellerssetplus$appendHoverText(
+    private int travellerssetplus$appendHoverText(
         TravellersArmorItem instance,
         Operation<Integer> original,
-        @Local(argsOnly = true) Item.TooltipContext tooltipContext
+        @Local(argsOnly = true, name = "context") Item.TooltipContext context
     ) {
-        return MixinUtil.getEffectiveTooltipSlots(instance, original, tooltipContext);
+        return MixinUtil.getEffectiveTooltipSlots(instance, original, context);
     }
 }

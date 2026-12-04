@@ -2,7 +2,7 @@ package net.zhaiji.travellerssetplus.mixin.curios;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
+import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -11,19 +11,22 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 /**
- * 在 HumanoidArmorLayer.renderArmorPiece 中包装 getItemBySlot 调用，
+ * 在 HumanoidMobRenderer.getEquipmentIfRenderable 中包装 getItemBySlot 调用，
  * 优先从 Curios 饰品栏查找 render 开关开启的旅行者套装，使饰品栏中的装备在第三人称身上正确渲染。
+ * <p>
+ * 26.1.2 起装备在抽取阶段写入 HumanoidRenderState，HumanoidArmorLayer 只读状态字段，
+ * 玩家渲染器 AvatarRenderer 同样经由这里抽取，因此该注入点同时覆盖玩家与人形生物。
  */
-@Mixin(HumanoidArmorLayer.class)
-public abstract class HumanoidArmorLayerMixin {
+@Mixin(HumanoidMobRenderer.class)
+public abstract class HumanoidMobRendererMixin {
     @WrapOperation(
-        method = "renderArmorPiece(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;ILnet/minecraft/client/model/HumanoidModel;FFFFFF)V",
+        method = "getEquipmentIfRenderable",
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/entity/LivingEntity;getItemBySlot(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;"
         )
     )
-    private ItemStack travellerssetplus$renderArmorPiece(
+    private static ItemStack travellerssetplus$getEquipmentIfRenderable(
         LivingEntity entity, EquipmentSlot slot, Operation<ItemStack> original
     ) {
         return CuriosMixinUtil.wrapRenderableGetItemBySlot(entity, slot, original);

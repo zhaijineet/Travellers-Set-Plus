@@ -6,7 +6,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -75,7 +76,7 @@ public class CuriosCompat {
 
                 @Override
                 public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(
-                    SlotContext slotContext, ResourceLocation id
+                    SlotContext slotContext, Identifier id
                 ) {
                     return CuriosCompat.getAttributeModifiersFromStack(stack, slotContext);
                 }
@@ -317,7 +318,8 @@ public class CuriosCompat {
         if (currentDamage + amount >= maxDamage) {
             effectiveAmount = Math.max(0, maxDamage - currentDamage - 1);
         } else if (currentDamage + amount >= maxDamage - 1 && player != null) {
-            player.playNotifySound(SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 1.0F, player.getVoicePitch());
+            player.connection.send(new ClientboundSoundPacket(SoundEvents.ITEM_BREAK, SoundSource.PLAYERS,
+                player.getX(), player.getY(), player.getZ(), 1.0F, player.getVoicePitch(), player.getRandom().nextLong()));
         }
 
         if (effectiveAmount <= 0) return false;

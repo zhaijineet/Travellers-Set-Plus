@@ -32,7 +32,9 @@ public abstract class TravellersGearLogicMixin {
             "travellersBootsStraightAhead",
             "travellersWingsGradualGlide",
             "travellersWingsHighJump",
-            "travellersVestHaste"
+            "travellersVestHaste",
+            "determineWingState",
+            "travellersGogglesZoom"
         },
         at = @At(
             value = "INVOKE",

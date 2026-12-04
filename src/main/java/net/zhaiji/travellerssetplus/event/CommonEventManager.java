@@ -12,7 +12,7 @@ public class CommonEventManager {
     }
 
     private static void modBusListener(IEventBus modBus) {
-        modBus.addListener(DataGenHandler::handlerGatherDataEvent);
+        modBus.addListener(DataGenHandler::handlerGatherDataClient);
         modBus.addListener(CommonEventHandler::handlerAddPackFindersEvent);
 
         if (CompatManager.CURIOS_LOADED) {
